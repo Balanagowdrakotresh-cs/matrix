@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Addition</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+h1 {
+    text-align: center;
+    color: #4338ca;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: gray;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3730a3;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #eef2ff;
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+    color: #4338ca;
+    margin: 20px 0 10px;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 10px auto 20px;
+}
+
+td {
+    border: 1px solid #818cf8;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: gray;
+    margin-top: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Matrix Addition</h1>
+
+<p class="subtitle">
+Add two square matrices using programming
+</p>
+
+<label>Enter Matrix Order (N × N)</label>
+<input type="number" id="n" min="1" max="20"
+placeholder="Enter order, e.g. 2">
+
+<label>Enter Matrix A Elements</label>
+<textarea id="matrixa" placeholder="1 2
+3 4"></textarea>
+
+<label>Enter Matrix B Elements</label>
+<textarea id="matrixb" placeholder="5 6
+7 8"></textarea>
+
+<button onclick="addMatrix()">Calculate Matrix Addition</button>
+
+<div id="message" class="error"></div>
+<div id="result" class="result" style="display:none"></div>
+
+<div class="footer">
+Matrix Addition Project | College Presentation
+</div>
+
+</div>
+
+<script>
+
+function addMatrix() {
+
+    let n = Number(document.getElementById("n").value);
+
+    let a = document.getElementById("matrixa").value.trim().split(/\s+/);
+    let b = document.getElementById("matrixb").value.trim().split(/\s+/);
+
+    let message = document.getElementById("message");
+    let result = document.getElementById("result");
+
+    message.innerHTML = "";
+    result.innerHTML = "";
+
+    if (!Number.isInteger(n) || n < 1 || n > 20) {
+        message.innerHTML = "Enter matrix order between 1 and 20.";
+        result.style.display = "none";
+        return;
+    }
+
+    if (a.length !== n*n || b.length !== n*n) {
+        message.innerHTML = "Enter exactly " + (n*n) + " elements in each matrix.";
+        result.style.display = "none";
+        return;
+    }
+
+    if (![...a, ...b].every(x => /^[+-]?\d+$/.test(x))) {
+        message.innerHTML = "Please enter valid integer numbers.";
+        result.style.display = "none";
+        return;
+    }
+
+    let A = [], B = [], sum = [];
+    let k = 0;
+
+    for (let i = 0; i < n; i++) {
+
+        A[i] = [];
+        B[i] = [];
+        sum[i] = [];
+
+        for (let j = 0; j < n; j++) {
+
+            A[i][j] = Number(a[k]);
+            B[i][j] = Number(b[k]);
+
+            sum[i][j] = A[i][j] + B[i][j];
+
+            k++;
+        }
+    }
+
+    function createTable(matrix) {
+
+        let html = "<table>";
+
+        for (let i = 0; i < n; i++) {
+
+            html += "<tr>";
+
+            for (let j = 0; j < n; j++) {
+                html += "<td>" + matrix[i][j] + "</td>";
+            }
+
+            html += "</tr>";
+        }
+
+        html += "</table>";
+
+        return html;
+    }
+
+    result.innerHTML =
+        "<h2>Matrix A</h2>" + createTable(A) +
+        "<h2>Matrix B</h2>" + createTable(B) +
+        "<h2>Final Result (A + B)</h2>" + createTable(sum);
+
+    result.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
